@@ -1,4 +1,4 @@
-# heyewong · 河公子是夜猫子（He&Ye）
+# 河公子是夜猫子（HeYeWong）
 
 ## 我开了一家公司，员工全是 AI
 
