@@ -19,7 +19,7 @@
 
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 25, "rankSpacing": 35, "curve": "basis"}}}%%
-graph TB
+graph LR
     BOSS["👤 河公子（真人）<br/>定方向 · 下判断 · 做决策"]
     SEC["🧠 AI 秘书<br/>汇集 · 编排 · 验收 · 沉淀"]
     E["部门执行<br/>业务 → 研发 → 内容"]
