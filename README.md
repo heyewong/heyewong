@@ -33,27 +33,31 @@ graph TB
 ```mermaid
 graph BT
     subgraph NET["🌐 网络层"]
+        direction LR
         RT["路由器 · 交换机"]
-        GW["软路由（瘦客户机）<br/>全局出口 · 代理（7×24）"]
+        GW["软路由（瘦客户机）<br/>出口 · 代理（7×24）"]
         RT --- GW
     end
     subgraph INFRA["🏗️ 基础设施层"]
-        NAS["NAS 节点（7×24）<br/>存储 · Docker 容器平台"]
-        S3["对象存储（S3）· 图片代理"]
+        direction LR
+        NAS["NAS 节点（7×24）<br/>存储 · Docker 容器"]
+        S3["对象存储 · 图片代理"]
         BK["云端备份"]
         NAS --- S3 --- BK
     end
-    subgraph APP["📦 应用层（NAS 上的服务）"]
+    subgraph APP["📦 应用层（NAS 上）"]
+        direction LR
         WX["微信记忆库（wxark）"]
-        NS["笔记同步后端"]
-        N8N["自动化工作流（n8n）"]
+        NS["笔记同步"]
+        N8N["自动化（n8n）"]
         DB["在线表格（NocoDB）"]
-        HP["服务导航面板"]
+        HP["服务导航"]
         WX --- NS --- N8N --- DB --- HP
     end
     subgraph CC["💻 指挥与计算"]
-        DEV["主力开发机 · Agent 主战场"]
-        AGW["Agent 网关 · 常驻调度"]
+        direction LR
+        DEV["主力机 · Agent 主战场"]
+        AGW["Agent 网关"]
         AI["AI 推理机"]
         MOB["移动端"]
         DEV --- AGW --- AI --- MOB
