@@ -31,20 +31,19 @@ graph TB
 公司跑在这些硬件上：
 
 ```mermaid
-graph TB
+graph BT
     subgraph NET["🌐 网络层"]
-        GW["瘦客户机<br/>全局出口 · 代理网关（7×24）"]
-        TS["Tailscale 虚拟组网<br/>全节点互联"]
-        MIH["代理服务<br/>（mihomo-sub）"]
-        GW --- TS --- MIH
+        RT["路由器 · 交换机"]
+        GW["软路由（瘦客户机）<br/>全局出口 · 代理（7×24）"]
+        RT --- GW
     end
     subgraph INFRA["🏗️ 基础设施层"]
-        NAS["NAS 服务器（7×24）<br/>Docker 容器平台"]
+        NAS["NAS 节点（7×24）<br/>存储 · Docker 容器平台"]
         S3["对象存储（S3）· 图片代理"]
         BK["云端备份"]
         NAS --- S3 --- BK
     end
-    subgraph APP["📦 应用层"]
+    subgraph APP["📦 应用层（NAS 上的服务）"]
         WX["微信记忆库（wxark）"]
         NS["笔记同步后端"]
         N8N["自动化工作流（n8n）"]
@@ -53,14 +52,14 @@ graph TB
         WX --- NS --- N8N --- DB --- HP
     end
     subgraph CC["💻 指挥与计算"]
-        DEV["主力开发机<br/>Agent 主战场 · Runex"]
-        AGW["Agent 网关<br/>常驻调度 · 跨端控制"]
-        AI["AI 推理机<br/>游戏 · 本地推理"]
-        MOB["移动端<br/>随时记录 · 触达"]
+        DEV["主力开发机 · Agent 主战场"]
+        AGW["Agent 网关 · 常驻调度"]
+        AI["AI 推理机"]
+        MOB["移动端"]
         DEV --- AGW --- AI --- MOB
     end
     NET --> INFRA --> APP
-    CC -.-> NET
+    APP -. 访问 .-> CC
 ```
 
 公司没有办公室、没有考勤、不发工资。我这个唯一的真人，每天只做一件事：它们把活干完，我负责定方向、下判断、做决策。
