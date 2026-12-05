@@ -18,6 +18,27 @@ Ex-real-estate analyst turned indie founder of [0ma.ai](https://0ma.ai). Running
 
 > I'm the only human here. I set direction, make calls, and decide.
 
+### 🏢 How the company runs
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 25, "rankSpacing": 35, "curve": "basis"}}}%%
+graph LR
+    BOSS["👤 HeYeWong · the only human<br/>sets direction · makes calls · decides"]
+    SEC["🧠 AI Secretary<br/>collect · orchestrate · verify · retain"]
+    E["Departments<br/>Business → R&D → Content"]
+    V["Real action · proof of delivery"]
+    INT["🔍 Intel & Research"]
+    OPS["🖥️ DevOps & Infra"]
+
+    SEC -->|① dispatch| E
+    E -->|② produce| V
+    V -->|③ report back| SEC
+    INT -->|intel| SEC
+    BOSS -->|④ approve| E
+    BOSS -.-> SEC
+    OPS -. runs .-> E
+```
+
 ---
 
 ### 🚀 What we build
