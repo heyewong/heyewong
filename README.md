@@ -1,149 +1,62 @@
-# 河公子是夜猫子（HeYeWong）
+# Hi, I'm HeYeWong (河公子是夜猫子) 👋
 
-## 我开了一家公司，员工全是 AI
+**Building a company that runs itself — 1 human + 6 AI agents.**
+Ex-real-estate analyst turned indie founder of [0ma.ai](https://0ma.ai). Running 17 projects and 7 products with zero human employees.
 
-公司现在同时跑着 **17 个项目、7 个产品**，运营 **2 个自媒体品牌**，孵化过 **11 个自媒体账号**。
-
-员工一共六个，全是 AI：
-
-| 员工 | 平时在干什么 |
-|---|---|
-| 🧠 **AI 秘书** · 汇集 · 编排 · 闭环 · 沉淀 | 我所有说过的话、做过的决定、踩过的坑，它都汇集进来，永远不会忘。它把散落的思考编排成今天的任务；任务做完，它去找验收证据，确保目标闭环；知识和经验沉淀下来，越用越懂我。每天早上它把「今天该做什么」排好放在我面前；我跑偏了，它会拉我一把。 |
-| 💼 **业务部** · 商机 · 产品 · 需求 · 匹配 | 定义与落地商业模型，一边捕捉商机——客户一加微信，它就建档、分析聊天记录，扫描需求；一边定义产品——思考客户到底需要什么，把它变成可售卖、可交付的东西。今天它刚给一个新客户建完档，告诉我该推哪一档产品。全程不流失客户。 |
-| 💻 **软件研发** · 定义 · 落地 · 想法 · 上线 | 业务部定义好产品，它负责把定义落地成真的软件——CopyFlow、Runex、微信记忆库都是这么来的。产品从想法到上线，不需要我写一行代码。 |
-| 🎬 **内容运营** · 营销 · 故事 · 内容撰写 | 两个品牌的内容管线它一个人全包——自己找选题、拆对标、写初稿、诊断文案（连观众第几句话会划走都算得出来）、发布、复盘。系列文章陆续构思中：《个人版 Palantir》《主动式 AI 助理》《自进化的无人公司》。 |
-| 🖥️ **运维** · 基础设施 · 7×24 | 六台机器 7×24 运行，Agent 实时监控，功能故障自动登录维护，让我专注业务本身。微信记忆库、笔记同步、对象存储、网络出口，一切井井有条。 |
-| 🔍 **情报研究** · 搜集 · 推演 · 影响分析 | 全网刷网站、短视频、小红书，直播监控，搜集需求、信息、知识——竞品在干嘛、市场在变什么、客户在聊什么，它都盯着；分析推演这些变化对产品、客户、目标的影响，把结论送到业务部和秘书手上。 |
-
-公司组织架构：
-
-```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 25, "rankSpacing": 35, "curve": "basis"}}}%%
-graph LR
-    BOSS["👤 河公子（真人）<br/>定方向 · 下判断 · 做决策"]
-    SEC["🧠 AI 秘书<br/>汇集 · 编排 · 验收 · 沉淀"]
-    E["部门执行<br/>业务 → 研发 → 内容"]
-    V["真实行动 · 验收证据"]
-    INT["🔍 情报研究"]
-    OPS["🖥️ 运维"]
-
-    SEC -->|① 派发| E
-    E -->|② 产出| V
-    V -->|③ 回传| SEC
-    INT -->|情报| SEC
-    BOSS -->|④ 审批| E
-    BOSS -.-> SEC
-    OPS -. 承载 .-> E
-    INT -. 情报 .-> BOSS
-```
-
-公司跑在这些硬件上：
-
-```mermaid
-graph BT
-    subgraph NET["🌐 网络层"]
-        direction LR
-        RT["路由器 · 交换机"]
-        GW["软路由（瘦客户机）<br/>出口 · 代理（7×24）"]
-        RT --- GW
-    end
-    subgraph INFRA["🏗️ 基础设施层"]
-        direction LR
-        NAS["NAS 节点（7×24）<br/>存储 · Docker 容器"]
-        S3["对象存储 · 图片代理"]
-        BK["云端备份"]
-        NAS --- S3 --- BK
-    end
-    subgraph APP["📦 应用层（NAS 上）"]
-        direction LR
-        WX["微信记忆库（wxark）"]
-        NS["笔记同步"]
-        N8N["自动化（n8n）"]
-        DB["在线表格（NocoDB）"]
-        HP["服务导航"]
-        WX --- NS --- N8N --- DB --- HP
-    end
-    subgraph CC["💻 指挥与计算"]
-        direction LR
-        DEV["主力机 · Agent 主战场"]
-        AGW["Agent 网关"]
-        AI["AI 推理机"]
-        MOB["移动端"]
-        DEV --- AGW --- AI --- MOB
-    end
-    NET --> INFRA --> APP
-    APP -. 访问 .-> CC
-```
-
-公司没有办公室、没有考勤、不发工资。我这个唯一的真人，每天只做一件事：它们把活干完，我负责定方向、下判断、做决策。
+**English** | [简体中文](README.zh-CN.md)
 
 ---
 
-## 这家公司跑的东西
+### 🤖 Six AI employees, running 24/7
 
-### ✍️ CopyFlow — 文案留存率诊断（SaaS）
+- 🧠 **AI Secretary** — Captures every thought, decision and lesson I've made; plans my day; and verifies that work actually closes the loop.
+- 💼 **Business & Product** — Profiles new leads from WeChat, reads the chat history, and turns demand into shippable products.
+- 💻 **Software R&D** — Turns product specs into working software. No code written by me.
+- 🎬 **Content & Growth** — Runs the full content pipeline for 2 media brands: topic mining, scripts, retention scoring, publishing and review.
+- 🖥️ **DevOps & Infra** — Watches 6 machines 24/7, auto-heals failures, and keeps storage, sync and network up.
+- 🔍 **Intel & Research** — Tracks competitors, markets and social trends, then pushes the impact back to the team.
 
-写完文案先别发——先让 CopyFlow 看看，观众第几句话会划走。
-
-[copyflow.0ma.ai](https://copyflow.0ma.ai)（在线体验）
-
-下面是我开源的基础设施：
-
-### 🧠 Runex — Agent 的共享世界模型
-
-个人版 Palantir Ontology。个人和Agent共享的情报和无人执行系统。
-
-- 规则写进运行时（Guard）——Agent 骗不过，也忘不掉
-- 跨 Agent 共享同一份世界：Claude / Codex / OpenCode / Pi
-- 先沙盘推演，你批准才动真格
-- 数据 100% 在你电脑上（MIT）
-
-[github.com/heyewong/runex](https://github.com/heyewong/runex)
-
-### 🏢 AutoAgency — 自建 · 自运行 · 自进化
-
-输入一个业务意图，在本地跑一家会自己拆活、自己派活、自己改代码、自己换员工、自主进化、自我迭代的公司。
-
-🚧 上线中，即将开源
-
-### 🤖 河公子 AI 助理 — 聊天即记忆，主动帮你干活
-
-对 Agent 说「认识下我」「记一下」「今天做什么」「推进 X」「复盘这周」，它真的为你工作。
-
-🚧 上线中，即将开源
-
-> 这家公司的每个部门，全都跑在这三样东西上。
+> I'm the only human here. I set direction, make calls, and decide.
 
 ---
 
-## 我的故事
+### 🚀 What we build
 
-我本来是地产行业分析师。
+#### Foundation
 
-两年前失业了，才发现除了送外卖和接摄影散单，我什么钱都赚不到。
+- **[Runex](https://0ma.ai/runex)** — An event-driven, local-first business world model. Data changes, and AI employees start working. Closed source; delivered as the operating base of [0ma.ai](https://0ma.ai) engagements.
+- **[PlugScribe](https://0ma.ai/plugscribe)** — Plug in any ordinary USB voice recorder and get zero-click, local-first transcription, voiceprint speaker ID and Markdown notes. *(In beta · [source](https://github.com/heyewong/plugscribe))*
+- **[Wark](https://0ma.ai/wxark)** — Turn WeChat chats and voice messages into searchable local memory.
+- **AutoAgency** — An open-source experiment: a self-organizing, self-iterating AI company you can run locally from a single business intent. *(In planning)*
 
-我先自己做自媒体，做到全网 15 万粉；又去帮别人孵化 IP，做过王冬新、俐俐姐这些账号，加起来全网 40 万粉。
+#### Products (SaaS & solutions)
 
-可惜，不是商业目标不清晰，就是没有商业闭环跑起来——高昂的获客成本、沉重的写字楼租金、漫长的商业模型验证、转瞬即逝的市场机会、萧条而内卷的市场，难以管理的员工……我眼睁睁看着一家又一家公司倒下。
-
-2026 年，我花了三个月学会 AI 编程，自己重新构思并搭建了一整套 Agent 智能驱动的基础设施。
-
-然后我开了这家没有员工的公司。
-
-它没有办公室、没有考勤、不发工资，7×24 稳定运行——一个把 Token 转换为商业运营的样本。
-
-如果你也对这种模式感兴趣，欢迎一起来探索😊。
+- **[CopyFlow](https://copyflow.0ma.ai)** — See how far viewers get before they scroll away, before you hit publish.
+- **[WeChat Sales Growth Workbench](https://0ma.ai/products/sales-growth)** — Turn WeChat contacts into deals you can push forward every day.
+- **[CEO AI Cockpit](https://0ma.ai/products/cockpit)** — One operating dashboard for customers, channels, orders, delivery and team status.
+- **[Zero-Person Company Club](https://0ma.ai/club)** — Ready-made configs, skills and playbooks for solo operators.
 
 ---
 
-## 找到我
+### 📖 My story
 
-| 账号 | 平台 |
-|---|---|
-| **河公子是夜猫子**（从失业到无人公司的真实过程） | 🎵 抖音 · 📕 小红书 · 💬 公众号 · 📺 B站 |
-| **极速曝光**（把经历和表达装进 AI 创作系统，快乐地做内容） | 🎵 抖音 · 📕 小红书 · 💬 公众号 · 📺 B站 |
-| **网站**（正在建设的无人公司） | [0ma.ai](https://0ma.ai) |
+Two years ago I was a real-estate analyst who got laid off — and realized I had no way to make a living beyond food delivery and freelance photography.
+
+I built my own media accounts to 150K followers, then grew IPs for others to another 400K. But I watched company after company fold: unclear business goals, no closed loop, high acquisition costs, heavy office rent, slow validation, a brutal market, unmanageable staff.
+
+So in 2026 I spent three months learning to code with AI, and rebuilt the whole thing as an agent-driven operating system.
+
+Then I started a company with no employees.
+
+No office, no time clock, no payroll. Just tokens converted into real business operations.
 
 ---
 
-> 如果这篇 README 能让你觉得"普通人用 AI 也能翻身"，那就值了。
+### 📫 Connect
+
+- 🌐 Website — [0ma.ai](https://0ma.ai)
+- **河公子是夜猫子** — 🎵 Douyin · 📕 Xiaohongshu · 💬 WeChat Official Account · 📺 Bilibili
+- **极速曝光** — 🎵 Douyin · 📕 Xiaohongshu · 💬 WeChat Official Account · 📺 Bilibili
+- ✉️ Business — [0ma.ai/contact](https://0ma.ai/contact)
+
+> If this README makes you feel that ordinary people can turn things around with AI, it did its job.
